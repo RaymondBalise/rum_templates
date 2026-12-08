@@ -38,7 +38,8 @@ type(scope): concise summary of what it solved
 * `docs`: `README.md`, `DECISIONS.md`, `CHANGELOG.md`, `NEWS.md`, or `roxygen2`
 * `refactor`: Restructuring `R/` code or chunks without changing outputs
 * `test`: Adding or updating `testthat` tests or verification checks
-* `chore`: `.gitignore`, `.Rbuildignore`, `DESCRIPTION`, `.csl`, or `.scss`
+* `update`: Other project config, metadata, or styling (`.gitignore`,
+  `.Rbuildignore`, `DESCRIPTION`, `.csl`, `.scss`) when other types do not fit
 
 ---
 
