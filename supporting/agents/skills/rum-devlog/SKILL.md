@@ -85,6 +85,10 @@ Log substantive analytical, statistical, or architectural choices in
 
 ## Step 3: Changelog (`changelog` -> `CHANGELOG.md` or `NEWS.md`)
 
+* **Plain-English Rule**: Write for end users in plain English. Lead with what
+  changed for them and why it matters, not internal mechanics or architecture
+  jargon. Keep each bullet to one short sentence, and put internal details or
+  trade-offs in `DECISIONS.md` instead.
 * **Project Mode (`CHANGELOG.md`, Keep a Changelog)**:
   Scaffold if missing, then add concise bullets under `## [Unreleased]`
   (`### Added`, `### Changed`, `### Fixed`, or `### Removed`):

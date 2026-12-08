@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- Updated `rum-devlog` skill to require plain-English, user-focused bullets in
+  `CHANGELOG.md` and `NEWS.md`.
+
 ## [1] - 2026-11-12
 
 ### Added
