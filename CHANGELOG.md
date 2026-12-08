@@ -6,13 +6,13 @@ numbers correspond to the `template-version` YAML key in scaffolded `.qmd` and
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [Development]
 
 ### Changed
 - Replaced the `chore` commit type with `update` in the `rum-commit` skill for
   clearer, plain-English project config and styling commits.
-- Updated `rum-devlog` skill to require plain-English, user-focused bullets in
-  `CHANGELOG.md` and `NEWS.md`.
+- Updated `rum-devlog` skill to require plain-English, user-focused bullets and
+  use `## [Development]` instead of `## [Unreleased]` in `CHANGELOG.md`.
 
 ## [1] - 2026-11-12
 

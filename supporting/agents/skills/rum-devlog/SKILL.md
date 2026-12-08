@@ -90,14 +90,14 @@ Log substantive analytical, statistical, or architectural choices in
   jargon. Keep each bullet to one short sentence, and put internal details or
   trade-offs in `DECISIONS.md` instead.
 * **Project Mode (`CHANGELOG.md`, Keep a Changelog)**:
-  Scaffold if missing, then add concise bullets under `## [Unreleased]`
+  Scaffold if missing, then add concise bullets under `## [Development]`
   (`### Added`, `### Changed`, `### Fixed`, or `### Removed`):
   ```markdown
   # Changelog
 
   All notable changes to this project are documented in this file.
 
-  ## [Unreleased]
+  ## [Development]
 
   ### Added
   - Initial `{rUM}` analysis structure and baseline summary tables.
