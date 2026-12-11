@@ -7,6 +7,33 @@ Entries are ordered chronologically with newest entries at the top.
 
 ---
 
+## 2026-12-11: Enforce Strict Draft-Only & PHI-Safe Guardrails in `rum-commit`
+
+- **Context / Problem**: During `{rUM}` PR review for covered-entity clinical
+  research workflows, the original `rum-commit` skill language ("whenever
+  committing changes" and "when offering to commit") implied an AI agent could
+  execute `git add`, `git commit`, or `git push` on approval, and its
+  unrestricted `git diff` instruction risked pulling raw data or PHI-adjacent
+  tables into model context.
+- **Decision Taken**: Hardened `supporting/agents/skills/rum-commit/SKILL.md`
+  with an explicit top-of-file **Hard Guardrails (Draft-Only / PHI Safety)**
+  section containing three `NEVER` rules: (1) never run `git add`, `git stage`,
+  `git commit`, `git push`, `git reset`, or any mutating git command; (2) never
+  offer to commit or push on the user's behalf, outputting copy-ready message
+  text in a fenced block only; and (3) never run `git diff` on data directories
+  (`data/`, `raw-data/`, `datasets/`) or data files (`.csv`, `.tsv`, `.rds`,
+  `.rda`, `.parquet`, `.xlsx`, `.sqlite`). Kept `template-version: 1` unchanged
+  in `.qmd`/`.Rmd` templates since only supporting agent tooling changed.
+- **Rationale & Trade-offs**: Guarantees human-in-the-loop PHI inspection
+  before anything leaves a covered entity while preserving structured commit
+  message drafting across Posit Assistant, Claude Code, and Antigravity. Trade-
+  off is requiring the user to copy and run the git commit manually, which is
+  the intended safety boundary.
+- **Related Files**: `supporting/agents/skills/rum-commit/SKILL.md`,
+  `CHANGELOG.md`
+
+---
+
 ## 2026-11-12: v1 Template Architecture, Bundled Assets, and Agent Tooling
 
 - **Context / Problem**: Externalizing `{rUM}` (`v2.4.0+`) templates into a
