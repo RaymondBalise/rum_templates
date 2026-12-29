@@ -70,6 +70,8 @@ type(scope): concise summary of what it solved
      (2 to 5 bullets).
    * Never write free-form multi-paragraph commit bodies.
    * Explain **why** the change was made, not just filenames.
+   * Write the header and bullets in plain English, avoiding unnecessary
+     technical or code-specific jargon.
 3. **Zero AI Attribution**:
    * Never add AI/LLM attribution, agent signatures, or `Co-Authored-By:`
      trailers.

@@ -8,9 +8,10 @@ description: >-
 
 # `{rUM}` Developer Log & Documentation Gate (`rum-devlog`)
 
-Audit modified R and manuscript files for high-signal comments, record key
-decisions in `DECISIONS.md`, and maintain `CHANGELOG.md` (for analysis
-projects) or `NEWS.md` (when `DESCRIPTION` is present at the package root).
+Audit modified R and manuscript files so comments explain design decisions and
+non-obvious logic, record key decisions in `DECISIONS.md`, and maintain 
+`CHANGELOG.md` (for analysis projects) or `NEWS.md` (when `DESCRIPTION` is 
+present at the package root).
 
 When invoked without arguments, run Steps 0 through 4 in order. If the user
 requests only `comments`, `decisions`, or `changelog`, run Step 0 followed by
@@ -38,7 +39,8 @@ Audit modified `.R`, `.qmd`, and `.Rmd` files against these rules:
 1. **Explain the "Why", Never the "What"**:
    * Omit comments that restate syntax (`# filter body_mass_g > 3000`).
    * Document non-obvious domain rules, exclusion criteria, modeling choices,
-     or magic numbers directly above the block:
+     or the origin of hardcoded numbers ("magic numbers", such as
+     a study inclusion threshold like `age >= 18`) directly above the block:
      ```r
      # Drop observations missing bill measurements prior to PCA scaling so row
      # indices align across model comparison folds.
@@ -48,7 +50,9 @@ Audit modified `.R`, `.qmd`, and `.Rmd` files against these rules:
 2. **Traceability on Threshold / Covariate Changes**:
    * Preserve prior cutoffs, covariates, or filenames with a dated comment
      explaining why the value changed.
-3. **Formatting**:
+3. **Functions & Formatting**:
+   * Ensure every new function has a `roxygen2` skeleton (`#'` title,
+     `@param`, `@return`).
    * Wrap all comment and `roxygen2` lines at or before **80 characters**.
 
 ---
@@ -85,9 +89,10 @@ Log substantive analytical, statistical, or architectural choices in
 
 ## Step 3: Changelog (`changelog` -> `CHANGELOG.md` or `NEWS.md`)
 
-* **Plain-English Rule**: Write for end users in plain English. Lead with what
-  changed for them and why it matters, not internal mechanics or architecture
-  jargon. Keep each bullet to one short sentence, and put internal details or
+* **Plain-English Rule**: Write for end users in plain English, avoiding 
+  technical jargon (especially code-specific jargon). Lead with what
+  changed for them and why it matters, not internal mechanics or architecture. 
+  Keep each bullet to one short sentence, and put internal details or
   trade-offs in `DECISIONS.md` instead.
 * **Project Mode (`CHANGELOG.md`, Keep a Changelog)**:
   Scaffold if missing, then add concise bullets under `## [Development]`

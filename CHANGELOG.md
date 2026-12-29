@@ -8,6 +8,35 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Development]
 
+## [1.0.2] - 2026-12-29
+
+### Added
+- Added function-writing standards to project and package agent instructions
+  (only create a new function when a task is repeated 3 or more times unless
+  requested, and include a `roxygen2` documentation skeleton on every new
+  function).
+- Added a plain-English communication rule across project/package `AGENTS.md`
+  files and the `rum-devlog` and `rum-commit` skills to avoid unnecessary
+  technical and code-specific jargon.
+
+### Changed
+- Clarified jargon in `rum-devlog` and `rum-workflow-project` (`high-signal`,
+  `magic numbers`, and `boilerplate`) with concrete, plain-English wording.
+- Updated `rum-workflow-project` so `rUM::write_quarto()` is used for blank
+  starter documents, while converting existing code writes the complete `.qmd`
+  directly and verifies it renders to prevent stale editor overwrites.
+
+### Security
+- Expanded the Privacy Gate in project and package `AGENTS.md` files so AI
+  assistants remind users who mention PHI or sensitive participant data to
+  confirm their AI tool is approved for regulated data or disable cloud-based
+  AI tools (paired with a one-time setup notice in `{rUM}` `make_project()`
+  and `make_package()`).
+- Added a mandatory trigger and draft-only guardrail (`never run git add, git
+  commit, or git push`) on `rum-commit` in project and package `AGENTS.md`
+  files so any mention of committing, staging, or pushing loads `rum-commit`
+  automatically.
+
 ## [1.0.1] - 2026-12-11
 
 ### Changed

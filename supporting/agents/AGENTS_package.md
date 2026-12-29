@@ -14,9 +14,12 @@ every task.
     `R/` files. Declare dependencies in `DESCRIPTION` via
     `usethis::use_package()` and reference functions with `pkg::fn()` or
     `@importFrom`.
-  * Document exported functions with `roxygen2` headers and regenerate
-    `NAMESPACE` and `man/*.Rd` via `devtools::document()`. Document package
-    datasets with `rUM::write_man()`.
+  * Extract repeated logic into a new helper function only when a task is
+    repeated 3 or more times (unless explicitly requested).
+  * Give every new function a `roxygen2` skeleton (`#'` title, `@param`,
+    `@return`; add `@noRd` on internal helpers), and regenerate `NAMESPACE`
+    and `man/*.Rd` via `devtools::document()`. Document package datasets with
+    `rUM::write_man()`.
 * **`vignettes/` (Manuscripts & Citations)**:
   * Vignette manuscripts (`vignettes/analysis.qmd` or `vignettes/analysis.Rmd`)
     reference citations and bundled `.csl` files inside `vignettes/bib/`
@@ -34,7 +37,10 @@ every task.
   * Reserve `data/` strictly for documented `.rda` package objects created via
     `usethis::use_data()` + `rUM::write_man()`. Ask for explicit user
     confirmation before reading raw files in `inst/extdata/`, `data/`, or
-    `data-raw/`, and never commit participant-level PHI data.
+    `data-raw/`, and never commit participant-level PHI data. If the user
+    mentions PHI or sensitive participant data, remind them to confirm their
+    AI assistant is approved for regulated data (or disable cloud-based AI
+    tools) before sharing files or outputs.
 * **`tests/testthat/` & `.Rbuildignore`**:
   * Place unit tests in `tests/testthat/`. Keep non-package root files (such
     as `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents`, and `DECISIONS.md`)
@@ -50,6 +56,10 @@ every task.
   * Wrap all R code, comments, and `roxygen2` lines at or below **80
     characters**.
   * Prefer `withr::local_*()` for temporary state and `testthat` 3e idioms.
+* **Plain-Language Communication**:
+  * Write explanations, summaries, and user-facing documentation in plain
+    English, avoiding unnecessary technical or code-specific jargon (define
+    a term briefly if it is unavoidable).
 * **Quarto Vignette Chunks (`.qmd`)**:
   * Adapt to the chunk-option style already used in the `.qmd` vignette
     (`{r label}` headers vs `#| label:` hashpipes) without rewriting existing
@@ -69,5 +79,8 @@ every task.
    Auditing code comments, recording architectural or analytical decisions in
    `DECISIONS.md`, and maintaining `NEWS.md`.
 3. **`rum-commit`** (`.agents/skills/rum-commit/SKILL.md`):
-   Drafting structured git commit messages (`type(scope): summary` `<= 72`
-   chars with 2-space indented bullets and zero AI attribution trailers).
+   **Always read and follow this skill whenever the user mentions git commits,
+   staging, or pushing** (draft-only; never run `git add`, `git commit`, or
+   `git push`). Drafts structured commit messages (`type(scope): summary`
+   `<= 72` chars with 2-space indented bullets and zero AI attribution
+   trailers).
