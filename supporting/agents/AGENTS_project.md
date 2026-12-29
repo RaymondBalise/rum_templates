@@ -29,7 +29,10 @@ every task.
     via `{rUM}`'s aggressive `.gitignore` to protect sensitive/PHI data.
   * **Privacy Gate**: Ask for explicit user confirmation before reading raw
     data files in `data/` (`.rds`, `.rda`, `.csv`, `.xlsx`, `.parquet`), and
-    never stage or commit participant-level data to version control.
+    never stage or commit participant-level data to version control. If the
+    user mentions PHI or sensitive participant data, remind them to confirm
+    their AI assistant is approved for regulated data (or disable cloud-based
+    AI tools) before sharing files or outputs.
 * **`custom.scss` & `slides/`**:
   * In Quarto projects (`analysis.qmd`), customize HTML styling in `custom.scss`
     (or create new stylesheets with `rUM::write_scss()`). Slide decks live in
@@ -49,6 +52,15 @@ every task.
   * Resolve namespace collisions explicitly with `conflicted::conflict_prefer()`
     or `tidymodels::tidymodels_prefer()`.
   * Prefer modern `dplyr` 1.1+ idioms (inline `.by =` and `join_by()`).
+* **Plain-Language Communication**:
+  * Write explanations, summaries, and user-facing documentation in plain
+    English, avoiding unnecessary technical or code-specific jargon (define
+    a term briefly if it is unavoidable).
+* **Writing Functions**:
+  * Create a new function only when a task will be repeated 3 or more times
+    (unless explicitly requested).
+  * Include a `roxygen2` skeleton (`#'` title, `@param`, `@return`) above
+    every new function.
 * **Quarto (`.qmd`) Chunk Formatting**:
   * Adapt to the chunk-option style already used in the `.qmd` file (`{r label}`
     chunk headers with `#| tbl-cap:` / `#| fig-cap:` in the body, or pure `#|`
@@ -71,5 +83,8 @@ every task.
    Auditing code comments, logging analytical decisions in `DECISIONS.md`, and
    updating `CHANGELOG.md`.
 3. **`rum-commit`** (`.agents/skills/rum-commit/SKILL.md`):
-   Drafting structured git commit messages (`type(scope): summary` `<= 72`
-   chars with 2-space indented bullets and zero AI attribution trailers).
+   **Always read and follow this skill whenever the user mentions git commits,
+   staging, or pushing** (draft-only; never run `git add`, `git commit`, or
+   `git push`). Drafts structured commit messages (`type(scope): summary`
+   `<= 72` chars with 2-space indented bullets and zero AI attribution
+   trailers).

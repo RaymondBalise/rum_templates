@@ -7,6 +7,56 @@ Entries are ordered chronologically with newest entries at the top.
 
 ---
 
+## 2026-12-29: Plain-Language Agent Rules, Function Standards & PHI Safeguards
+
+- **Context / Problem**: Real-world testing of `{rUM}` agent skills surfaced
+  four friction points: developer jargon (`high-signal`, `magic numbers`,
+  `boilerplate`) in skill prose; missing guardrails on when agents should
+  extract functions and document them; `rum-workflow-project` calling
+  `rUM::write_quarto()` even when converting an existing R script, risking a
+  stale RStudio/Positron editor buffer overwriting the populated `.qmd`; and
+  the need to remind users working with PHI or sensitive data about cloud-based
+  AI coding assistants without hardcoding a single IDE tool or nagging on every
+  session.
+- **Decision Taken**:
+  1. **Plain-Language & Jargon Removal**: Reworded `rum-devlog` and
+     `rum-workflow-project` to remove developer jargon and added an explicit
+     plain-English communication rule across `AGENTS_project.md`,
+     `AGENTS_package.md`, `rum-devlog`, and `rum-commit`.
+  2. **Function Extraction & `roxygen2` Standard**: Added the Rule of Three
+     (create a new function only when a task is repeated 3+ times, unless
+     explicitly requested) and required a `roxygen2` skeleton (`#'` title,
+     `@param`, `@return`; `@noRd` for internal package helpers) on every new
+     function in `AGENTS_project.md`, `AGENTS_package.md`, and `rum-devlog`.
+  3. **Direct `.qmd` Authoring from Existing Code**: Split
+     `rum-workflow-project` Section 1 so `rUM::write_quarto()` is used for
+     blank starter templates, while existing code is written into a complete
+     `.qmd` in one step and verified to render.
+  4. **Paired PHI Safeguards (`rum_templates` + `{rUM}`)**: Extended the
+     Privacy Gate in `AGENTS_project.md` and `AGENTS_package.md` so active
+     agents remind users who mention PHI or sensitive participant data to
+     verify AI tool compliance or disable cloud-based AI assistants. Added an
+     explicit trigger and draft-only stop (`never run git add, git commit, or
+     git push`) on the `rum-commit` entry in both `AGENTS_*.md` files so any
+     mention of committing, staging, or pushing loads `rum-commit` even without
+     a slash command. Paired this with a one-time, tool-agnostic
+     `usethis::ui_info()` notice in `{rUM}`'s `make_project()` and
+     `make_package()` (avoiding a noisy `library(rUM)` startup banner). Kept
+     `template-version: 1` unchanged in `.qmd`/`.Rmd` templates.
+- **Rationale & Trade-offs**: Pairing a one-time scaffold notice in `{rUM}`
+  with a conditional agent-side reminder in `AGENTS_*.md` protects regulated
+  workflows without nagging non-clinical users or naming only one IDE tool.
+  Repeating the plain-language rule in `rum-devlog` and `rum-commit` trades a
+  small amount of duplication for reliable compliance across different AI tools.
+- **Related Files**: `supporting/agents/AGENTS_project.md`,
+  `supporting/agents/AGENTS_package.md`,
+  `supporting/agents/skills/rum-devlog/SKILL.md`,
+  `supporting/agents/skills/rum-commit/SKILL.md`,
+  `supporting/agents/skills/rum-workflow-project/SKILL.md`, `CHANGELOG.md`
+  (companion `{rUM}` edits in `R/make_project.R` and `R/make_package.R`)
+
+---
+
 ## 2026-12-11: Enforce Strict Draft-Only & PHI-Safe Guardrails in `rum-commit`
 
 - **Context / Problem**: During `{rUM}` PR review for covered-entity clinical

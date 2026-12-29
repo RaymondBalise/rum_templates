@@ -16,15 +16,21 @@ scripts, presentations, styling, or bibliography rules.
 
 ## 1. Adding Quarto Documents (`rUM::write_quarto()`)
 
-1. **Scaffold with `{rUM}`**:
-   Run in R from the project root:
-   ```r
-   # Lean starter document (no bibliography boilerplate)
-   rUM::write_quarto(filename = "eda_notes")
+1. **Blank Templates vs. Existing Code**:
+   * **Blank starter documents**: Scaffold with `{rUM}` from the project root:
+     ```r
+     # Minimal starter document (single .qmd, no bibliography or styling files)
+     rUM::write_quarto(filename = "eda_notes")
 
-   # Manuscript template with bibliography + .csl support
-   rUM::write_quarto(filename = "manuscript", example = FALSE)
-   ```
+     # Manuscript template with bibliography + .csl support
+     rUM::write_quarto(filename = "manuscript", example = FALSE)
+     ```
+   * **From existing code or content**: Write the complete `.qmd` directly in
+     one step using the project's conventions rather than calling
+     `rUM::write_quarto()` first. Opening a placeholder template in RStudio or
+     Positron can leave a stale editor buffer that overwrites the finished file
+     on save. Before reporting success, verify that the `.qmd` contains the
+     requested code and renders cleanly.
 2. **Chunk & Cross-Reference Conventions**:
    * Match whatever chunk-option style already exists in the `.qmd` file
      (`{r label}` headers with `#| tbl-cap:` / `#| fig-cap:` in the body, or
